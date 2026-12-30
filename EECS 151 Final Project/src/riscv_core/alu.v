@@ -1,6 +1,6 @@
 `include "opcode.vh"
-module alu (
 
+module alu (
     input  [31:0] a,
     input  [31:0] b,
     input  [2:0]  f3,
@@ -9,15 +9,12 @@ module alu (
     input [6:0] opcode,
     output reg [31:0] out,
     input csrsel
-
 );
-
     always @(*) begin
 
         if (opcode == `OPC_LUI) out = b;
-
       
-       else if (opcode == `OPC_ARI_ITYPE || opcode == `OPC_ARI_RTYPE) begin
+        else if (opcode == `OPC_ARI_ITYPE || opcode == `OPC_ARI_RTYPE) begin
 
             case (f3)
 
